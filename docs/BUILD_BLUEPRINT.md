@@ -35,7 +35,7 @@ ultron-plus/
     deal-hunter/
     atlas/
     academy/
-    sc ulpta/              # rename directory to scul pta when creating; placeholder only
+    sculpta/
     digital-twin/
     simulation-lab/
     translator/
@@ -55,7 +55,7 @@ ultron-plus/
   tests/
 ```
 
-The module directory names above are illustrative. Normalize the Sculpta directory spelling to `sculpta/` in the actual implementation. Avoid creating empty folders just to make the tree look complete.
+The module directory names above are illustrative. Avoid creating empty folders just to make the tree look complete.
 
 ## 3. Service contracts
 
