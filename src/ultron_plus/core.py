@@ -14,7 +14,7 @@ class PolicyEngine:
     """Default-deny for side effects, network and uncertain/non-zero cost."""
     def evaluate(self, action: dict[str, Any], approval_hash: str | None = None) -> dict[str, str]:
         digest = hash_action(action)
-        if action.get("authorized_scope") is False:
+        if action.get("authorized_scope") is not True:
             return {"status":"denied","reason":"Action is outside authorized scope.","action_hash":digest}
         if "cost" not in action or action["cost"] is None or action["cost"] not in (0,"0"):
             return {"status":"approval_required","reason":"Non-zero or unknown cost requires explicit approval.","action_hash":digest}

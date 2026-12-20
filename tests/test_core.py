@@ -4,13 +4,13 @@ from ultron_plus.core import PolicyEngine, UltronCore, hash_action
 
 class PolicyTests(unittest.TestCase):
     def test_read_only_local_action_allowed(self):
-        self.assertEqual(PolicyEngine().evaluate({"side_effect":False,"network":False,"cost":0})["status"],"allowed")
+        self.assertEqual(PolicyEngine().evaluate({"side_effect":False,"network":False,"cost":0,"authorized_scope":True})["status"],"allowed")
     def test_side_effect_needs_exact_approval(self):
-        a={"side_effect":True,"network":False,"cost":0}
+        a={"side_effect":True,"network":False,"cost":0,"authorized_scope":True}
         self.assertEqual(PolicyEngine().evaluate(a)["status"],"approval_required")
         self.assertEqual(PolicyEngine().evaluate(a,hash_action(a))["status"],"allowed")
     def test_unknown_cost_requires_approval(self):
-        self.assertEqual(PolicyEngine().evaluate({"side_effect":False})["status"],"approval_required")
+        self.assertEqual(PolicyEngine().evaluate({"side_effect":False,"authorized_scope":True})["status"],"approval_required")
     def test_out_of_scope_denied(self):
         self.assertEqual(PolicyEngine().evaluate({"authorized_scope":False,"cost":0})["status"],"denied")
 
