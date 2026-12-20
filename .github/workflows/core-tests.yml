@@ -1,0 +1,25 @@
+name: ULTRON PLUS Core tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standard-library test suite
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
