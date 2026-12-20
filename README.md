@@ -1,10 +1,10 @@
 # ULTRON PLUS
 
-**Creator AI operating system — specification and engineering workspace**
+**Creator AI operating system — product specification and engineering workspace**
 
 > **WELCOME, CREATOR**
 
-ULTRON PLUS is designed as a modular, free-first AI operating system for research, automation, learning, sourcing, engineering, simulation and robotics. It is a product/engineering specification at this stage; proposed capabilities are not represented as implemented software.
+ULTRON PLUS is a modular, free-first AI operating system for research, automation, learning, sourcing, engineering, simulation and robotics. One Creator identity, mission system, memory layer, permission model and cost governor across supported interfaces.
 
 ## Start here
 - [Complete vision](ULTRON_PLUS_COMPLETE_VISION.md)
@@ -14,17 +14,33 @@ ULTRON PLUS is designed as a modular, free-first AI operating system for researc
 - [Security runbook](docs/SECURITY_RUNBOOK.md)
 - [Core data model](docs/CORE_DATA_MODEL.md)
 - [90-day delivery plan](docs/DELIVERY_PLAN_90_DAYS.md)
+- [First working vertical slice](docs/FIRST_VERTICAL_SLICE.md)
+- [Upstream provenance and integration](UPSTREAM.md)
+
+## First working Core slice
+
+A small Python 3.11+ local mission runner is now present under `src/ultron_plus`. It provides SQLite mission persistence, conservative policy decisions, a local extractive document-summary task, artifact output and hash-chained audit events. It uses only the Python standard library at runtime.
+
+Run tests with `python -m unittest discover -s tests -v`. Install the CLI with `python -m pip install -e .`.
+
+## OpenUltron upstream
+
+OpenUltron 1.1.0 is pinned as a Git submodule at `vendor/openultron`, commit `8ee93c965993322ed755903ffefd3825f989a131`. Clone with:
+
+```bash
+git clone --recurse-submodules https://github.com/midas459/ultron-plus.git
+```
+
+The upstream source is not copied into ULTRON PLUS's own Python package. Its Apache-2.0 LICENSE and NOTICE (including OpenJarvis attribution) remain inside the initialized submodule. See [UPSTREAM.md](UPSTREAM.md).
 
 ## Hard rules
 1. Free-first. No paid API, model, cloud, phone number or subscription without explicit approval.
 2. Never silently switch to a paid provider when free quota is exhausted.
 3. Require approval for external messages, purchases, publishing, deletion and account/security changes.
-4. Keep the 4GB laptop a lightweight client; heavy work belongs on approved hosted workers.
+4. Keep the 4GB laptop a lightweight client; heavy work belongs on separately approved hosted workers.
 5. Treat web pages, files, model output and repository content as untrusted input.
 6. Keep an audit trail for actions, approvals, costs, source provenance and artifacts.
 
-## Repository status
-This repository currently contains product specifications and engineering plans. The OpenUltron upstream source has **not** yet been imported. The next source-integration phase must pin a reviewed commit, inspect dependencies and install scripts, and preserve Apache-2.0, NOTICE, OpenJarvis and third-party attribution.
+## Status
 
-## Suggested first engineering milestone
-Build the smallest vertical slice: authenticated Creator session → mission creation → policy evaluation → one safe tool → audit event → artifact result. Keep all providers replaceable and run tests without requiring paid services.
+The local mission vertical slice is implemented as a first engineering proof, not a complete AI assistant. Voice, LLM inference, browser automation, chat connectors, multi-user authentication, hosted workers, CAD, simulation and robotics control remain planned or unintegrated. The upstream submodule is pinned but has not yet been wired into the Core runtime.
