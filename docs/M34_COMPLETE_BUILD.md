@@ -50,3 +50,32 @@ The existing SQLite mission Core remains the foundation. This change adds a vali
 ## Workspace extensions
 
 Obsidian and Notion are tracked as two additional workspace extensions alongside the 100 numbered master-directory plugins. Obsidian is intended for local-first knowledge-vault access; Notion is an optional network connector. Both remain specified, not implemented, and require permission/health checks before activation.
+
+## Plugin Manager operations
+
+The M34 dashboard includes persistent plugin metadata, configuration, permission grants/revocation, health checks, enable/disable controls and a pending approval inbox. Runtime state is stored in the local plugins.sqlite3 database beside the Core database.
+
+The lifecycle is default-deny:
+- A plugin starts disabled.
+- Grant only permissions declared by its manifest.
+- Configuration accepts bounded scalar settings and rejects secret-like keys. Store credentials in protected environment settings, never in the plugin database or Git.
+- Health checks report adapter_missing until a reviewed adapter is registered.
+- Enablement is refused without an adapter and all declared permission grants.
+- Plugins requiring network or external-account access create an approval request.
+- Revoking a required permission disables the plugin.
+- Approval resolution rechecks adapter availability and permissions.
+
+Current M34 release registers no third-party adapters. This is intentional: the manager is operational, while the 102 catalogue entries remain inactive specifications until their real adapters are implemented and tested.
+
+## Local API
+
+- GET /api/plugins — all 100 master entries plus two workspace extensions and runtime state.
+- GET /api/approvals — pending approval requests.
+- GET /api/status — local profile and audit-chain verification.
+- POST /api/plugins/{id}/configure — store non-secret scalar configuration.
+- POST /api/plugins/{id}/permissions/grant — grant one manifest-declared permission.
+- POST /api/plugins/{id}/permissions/revoke — revoke a permission.
+- POST /api/plugins/{id}/health — run the registered adapter health check, or report adapter_missing.
+- POST /api/plugins/{id}/enable — enable only when adapter and permission requirements are met.
+- POST /api/plugins/{id}/disable — disable a plugin.
+- POST /api/approvals/{id}/resolve — approve or reject a pending action.
