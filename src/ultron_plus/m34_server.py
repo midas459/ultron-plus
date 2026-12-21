@@ -24,8 +24,8 @@ MANAGER.register_adapter("sqlite", SQLiteCoreAdapter(CORE))
 MANAGER.register_adapter("obsidian", OBSIDIAN)
 LOCAL_QWEN = LocalQwenAdapter()
 MANAGER.register_adapter("model-router", LOCAL_QWEN)
-ULTRON_AI = UltronAssistant(STATE, LOCAL_QWEN)
 TOOLS = ToolRuntime(STATE, CORE)
+ULTRON_AI = UltronAssistant(STATE, LOCAL_QWEN, TOOLS)
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
