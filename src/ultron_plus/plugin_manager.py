@@ -206,3 +206,14 @@ class PluginManager:
                        (time.time(), plugin_id))
         self.audit("plugin.disabled", plugin_id, {})
         return self.get_plugin(plugin_id)
+
+    def list_approvals(self, status: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM plugin_approvals"
+        args: tuple[Any, ...] = ()
+        if status:
+            query += " WHERE status=?"
+            args = (status,)
+        query += " ORDER BY created DESC"
+        with self._db() as db:
+            rows = db.execute(query, args).fetchall()
+        return [dict(row) for row in rows]
