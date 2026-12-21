@@ -165,3 +165,15 @@ Local API:
 - `POST /api/tool-approvals/{id}/resolve` — approve or reject a pending exact-action request using `{"approve":true}` or `{"approve":false}`.
 
 This is the first controlled tool-execution foundation, not yet autonomous LLM tool-calling. The Qwen chat endpoint still returns conversational text; the model is not permitted to dispatch tools directly. A future integration can add a constrained tool-call planner that proposes one of these registered tools, while preserving this approval boundary. No shell, arbitrary Python, network, account, messaging, purchase or device-control tool is registered.
+
+## ULTRON AI guarded tool orchestration
+
+The local Qwen assistant now receives a compact registry of host-implemented tools and can request one exact registered action. The host validates the selected tool and arguments through `ToolRuntime`; the model cannot register new tools or run arbitrary commands.
+
+- Read-only `system.status` and `missions.list` actions may execute immediately.
+- `missions.create` creates a one-use approval request. The mission is not created until the Creator approves the exact stored arguments in the ULTRON Tool Approval Inbox.
+- Tool approval records and execution outcomes are written to the local audit ledger.
+- Invalid JSON, unknown tool IDs and malformed arguments do not execute.
+- The planner is a local model decision, not a guarantee of correct intent recognition. Review every approval request before accepting it.
+
+This remains a small allow-listed local tool set. It does not grant shell access, general filesystem access, browser automation, messaging, payment authority, or autonomous background operation.
