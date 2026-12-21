@@ -189,24 +189,26 @@ class PluginManager:
     def resolve_approval(self, approval_id: str, approve: bool) -> dict[str, Any]:
         with self._db() as db:
             row = db.execute("SELECT * FROM plugin_approvals WHERE id=?", (approval_id,)).fetchone()
-            if row is None:
-                raise KeyError("Approval not found.")
-            if row["status"] != "pending":
+        if row is None:
+            raise KeyError("Approval not found.")
+        if row["status"] != "pending":
+            raise ValueError("Approval has already been resolved.")
+        if approve:
+            health = self.health_check(row["plugin_id"])
+            if health["status"] != "healthy":
+                raise PermissionError("Approval cannot activate an adapter that fails its health check.")
+            manifest = self.manifests[row["plugin_id"]]
+            state = self._state(row["plugin_id"])
+            required = set(manifest.get("permissions", []))
+            if row["plugin_id"] not in self.adapters or not required.issubset(set(state["granted_permissions"])):
+                raise PermissionError("Approval cannot activate a plugin whose adapter or required permissions are no longer available.")
+        status = "approved" if approve else "rejected"
+        with self._db() as db:
+            changed = db.execute("UPDATE plugin_approvals SET status=?,resolved=? WHERE id=? AND status='pending'",
+                                 (status, time.time(), approval_id)).rowcount
+            if changed != 1:
                 raise ValueError("Approval has already been resolved.")
-            status = "approved" if approve else "rejected"
-            db.execute("UPDATE plugin_approvals SET status=?,resolved=? WHERE id=?",
-                       (status, time.time(), approval_id))
             if approve:
-                health = self.health_check(row["plugin_id"])
-                if health["status"] != "healthy":
-                    raise PermissionError("Approval cannot activate an adapter that fails its health check.")
-                manifest = self.manifests[row["plugin_id"]]
-                grants = db.execute("SELECT permission FROM permission_grants WHERE plugin_id=?",
-                                    (row["plugin_id"],)).fetchall()
-                granted = {item["permission"] for item in grants}
-                required = set(manifest.get("permissions", []))
-                if row["plugin_id"] not in self.adapters or not required.issubset(granted):
-                    raise PermissionError("Approval cannot activate a plugin whose adapter or required permissions are no longer available.")
                 db.execute("UPDATE plugin_state SET enabled=1,updated=? WHERE plugin_id=?",
                            (time.time(), row["plugin_id"]))
         self.audit("plugin.enable_approval_" + status, row["plugin_id"],
