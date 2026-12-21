@@ -79,3 +79,12 @@ Current M34 release registers no third-party adapters. This is intentional: the 
 - POST /api/plugins/{id}/enable — enable only when adapter and permission requirements are met.
 - POST /api/plugins/{id}/disable — disable a plugin.
 - POST /api/approvals/{id}/resolve — approve or reject a pending action.
+
+## First local adapters
+
+Two reviewed local adapters are registered by the M34 server:
+
+- SQLite: checks the existing Core database using SQLite quick_check. It can be health-checked and enabled after granting its declared local_read permission.
+- Obsidian: read-only Markdown vault adapter. Configure the vault path in Plugin Manager, grant local_files, run health check, then enable. The path must be inside Termux home or Termux shared storage. The connector supports listing notes, reading an individual Markdown note and searching note text. It does not create or modify notes.
+
+The Obsidian connector is local-only and performs no network requests. No Notion, Supabase, AI-provider, browser automation, CAD, physics or robotics adapters are registered in this M34 release.
