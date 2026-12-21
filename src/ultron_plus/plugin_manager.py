@@ -161,6 +161,9 @@ class PluginManager:
             raise KeyError(f"Unknown plugin: {plugin_id}")
         if plugin_id not in self.adapters:
             raise RuntimeError("Cannot enable: no reviewed, tested adapter is registered.")
+        health = self.health_check(plugin_id)
+        if health["status"] != "healthy":
+            raise RuntimeError("Cannot enable: adapter health check is not healthy.")
         state = self._state(plugin_id)
         required = set(manifest.get("permissions", []))
         missing = required - set(state["granted_permissions"])
@@ -194,6 +197,9 @@ class PluginManager:
             db.execute("UPDATE plugin_approvals SET status=?,resolved=? WHERE id=?",
                        (status, time.time(), approval_id))
             if approve:
+                health = self.health_check(row["plugin_id"])
+                if health["status"] != "healthy":
+                    raise PermissionError("Approval cannot activate an adapter that fails its health check.")
                 manifest = self.manifests[row["plugin_id"]]
                 grants = db.execute("SELECT permission FROM permission_grants WHERE plugin_id=?",
                                     (row["plugin_id"],)).fetchall()
