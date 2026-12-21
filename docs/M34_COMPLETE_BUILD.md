@@ -101,3 +101,39 @@ The Obsidian connector is local-only and performs no network requests. No Notion
 5. Use the Obsidian Knowledge Vault panel to list or search Markdown notes.
 
 The adapter is read-only and rejects paths outside the allowed roots, path traversal and notes larger than 256 KiB.
+
+
+## Local AI — Qwen 2.5 on the M34
+
+The M34 local intelligence path uses a local `llama.cpp` server and the `model-router` plugin. ULTRON talks to the server only over loopback at `127.0.0.1:8080`; prompts are not forwarded to a cloud provider by this adapter.
+
+Recommended first model: **Qwen2.5-1.5B-Instruct, Q4_K_M GGUF**. It is a practical starting point for a 4GB Android device, but Android itself consumes RAM and performance depends on the tablet's actual chipset and thermal limits. If memory pressure or slow generation occurs, use the smaller **Qwen2.5-0.5B-Instruct, Q4_K_M** instead. Do not start multiple models at once. Model weights are downloaded separately and are not stored in Git.
+
+In Termux, after installing the ULTRON repository:
+
+```bash
+bash scripts/m34-local-ai-install.sh
+```
+
+This builds llama.cpp with a single build job and downloads the 1.5B quantized model. To choose the smaller model:
+
+```bash
+ULTRON_QWEN_SIZE=0.5B bash scripts/m34-local-ai-install.sh
+```
+
+Start the model in a dedicated Termux session:
+
+```bash
+bash scripts/m34-local-ai-start.sh
+```
+
+Leave that session running. In a second Termux session, start the ULTRON dashboard:
+
+```bash
+cd ~/ultron-plus
+python -m ultron_plus.m34_server
+```
+
+Open `http://127.0.0.1:8765`, find **Model Router** in Plugin Manager, grant its declared `local_read` permission, run Health check, then Enable. The Qwen chat panel will then use the local model. If the health check fails, verify that the llama.cpp session is running on port 8080.
+
+The local AI adapter refuses non-loopback endpoints, bounds prompts and generation, and has no cloud fallback. The initial integration is text chat only; tool execution, autonomous agents, voice, vision and retrieval-augmented generation are not yet connected to Qwen. Keep the tablet ventilated and stop the model if Android reports low memory.
