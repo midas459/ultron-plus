@@ -145,3 +145,23 @@ The local AI adapter refuses non-loopback endpoints, bounds prompts and generati
 The dashboard's Qwen panel is now presented as **ULTRON AI**, the system's central conversational interface. It uses an original, calm and strategic assistant persona, a local SQLite conversation history, and a bounded recent-turn context window sent to the local Qwen model. Conversation history survives dashboard restarts and can be cleared from the interface.
 
 This is not unrestricted autonomous control. ULTRON AI can reason, explain and prepare plans; real tool execution, account access, external communication, purchases, destructive actions and device control remain gated by connected capabilities, permissions and Creator approval. The current implementation is text chat and persistent conversation memory. Voice input/output, live sensors, visual perception, broad tool orchestration and autonomous mission execution are future integrations, not current features.
+
+ 
+## ULTRON AI — controlled local tool runtime
+
+The M34 server now exposes a small allow-listed tool runtime. It is deliberately separate from free-form model output: the local model cannot invent Python, shell commands, URLs or plugin code and have them executed.
+
+Registered tools:
+- `system.status`: read local profile and audit-chain status.
+- `missions.list`: read up to 20 recent local missions.
+- `missions.create`: create a local mission record only after a Creator approves the exact tool request.
+
+The tool registry is explicit; unknown tool names are rejected. Read-only tools accept no arguments. Mission creation validates a bounded goal, records a one-shot approval request and does not create the mission until approval. Approval binds to the exact tool ID and argument hash, is one-use, and is written to the audit ledger. Rejection leaves the mission store unchanged.
+
+Local API:
+- `GET /api/tools` — list registered tools and approval requirements.
+- `POST /api/tools/{tool_id}/invoke` — invoke a registered tool using JSON such as `{"arguments":{}}`.
+- `GET /api/tool-approvals` — list pending tool approvals.
+- `POST /api/tool-approvals/{id}/resolve` — approve or reject a pending exact-action request using `{"approve":true}` or `{"approve":false}`.
+
+This is the first controlled tool-execution foundation, not yet autonomous LLM tool-calling. The Qwen chat endpoint still returns conversational text; the model is not permitted to dispatch tools directly. A future integration can add a constrained tool-call planner that proposes one of these registered tools, while preserving this approval boundary. No shell, arbitrary Python, network, account, messaging, purchase or device-control tool is registered.
