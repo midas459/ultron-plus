@@ -16,6 +16,8 @@ ULTRON PLUS is a modular, free-first AI operating system for research, automatio
 - [90-day delivery plan](docs/DELIVERY_PLAN_90_DAYS.md)
 - [First working vertical slice](docs/FIRST_VERTICAL_SLICE.md)
 - [Upstream provenance and integration](UPSTREAM.md)
+- [M34 GOD MODE deployment architecture](docs/M34_GOD_MODE_ARCHITECTURE.md)
+- [M34 Termux bootstrap guide](device/m34/README.md)
 
 ## First working Core slice
 
