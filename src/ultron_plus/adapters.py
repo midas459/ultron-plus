@@ -19,8 +19,9 @@ class ObsidianVaultAdapter:
     MAX_NOTE_BYTES = 256 * 1024
     MAX_RESULTS = 200
 
-    def __init__(self, config_getter):
+    def __init__(self, config_getter, allowed_roots: list[Path] | None = None):
         self.config_getter = config_getter
+        self.allowed_roots = allowed_roots
 
     def _root(self) -> Path:
         config = self.config_getter() or {}
@@ -34,6 +35,8 @@ class ObsidianVaultAdapter:
         shared = Path.home() / "storage" / "shared"
         if shared.exists():
             allowed.append(shared.resolve())
+        if self.allowed_roots is not None:
+            allowed = [Path(item).resolve() for item in self.allowed_roots]
         if not any(root == base or root.is_relative_to(base) for base in allowed):
             raise PermissionError("Vault must be inside Termux home or Termux shared storage.")
         return root
