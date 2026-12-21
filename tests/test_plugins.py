@@ -12,12 +12,12 @@ class PluginCatalogTests(unittest.TestCase):
 
     def test_required_integrations_are_present(self):
         catalog = PluginCatalog(ROOT / "config" / "plugin-catalog.json")
-        for plugin_id in ("obsidian", "supabase", "notion", "browser-use",
-                          "crawl4ai", "wasmtime", "mujoco", "freecad", "ros2"):
-            # Obsidian and Notion are explicitly named in the wider integration specification.
-            if plugin_id in {"obsidian", "notion"}:
-                continue
+        for plugin_id in ("supabase", "browser-use", "crawl4ai", "wasmtime",
+                          "mujoco", "freecad", "ros2"):
             self.assertEqual(catalog.get(plugin_id)["id"], plugin_id)
+        data = json.loads((ROOT / "config" / "plugin-catalog.json").read_text())
+        self.assertEqual({p["id"] for p in data["workspace_extensions"]},
+                         {"obsidian", "notion"})
 
     def test_manifest_validation_rejects_duplicate_ids(self):
         with tempfile.TemporaryDirectory() as directory:
