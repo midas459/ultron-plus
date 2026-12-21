@@ -2,6 +2,7 @@
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
+from .local_ai import LocalQwenAdapter
 
 class SQLiteCoreAdapter:
     def __init__(self, core):
