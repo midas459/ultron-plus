@@ -3224,5 +3224,77 @@
       "auto_enable": false,
       "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
     }
-  ]
+  ],
+  "workspace_extensions": [
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "version": "0.1.0",
+      "category": "workspace-extensions",
+      "description": "Local-first knowledge vault connector.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "capabilities": [
+        "vault_read",
+        "vault_write_with_approval"
+      ],
+      "permissions": [
+        "local_files"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "policy_engine",
+        "audit_ledger"
+      ],
+      "configuration_schema": {
+        "vault_path": {
+          "type": "path",
+          "required": false
+        }
+      },
+      "health_check": {
+        "type": "vault_path_check",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "version": "0.1.0",
+      "category": "workspace-extensions",
+      "description": "Notion workspace and project-management connector.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "capabilities": [
+        "pages_read",
+        "pages_create_with_approval",
+        "databases_read"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {
+        "oauth_required": true
+      },
+      "health_check": {
+        "type": "oauth_connection_check",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false
+    }
+  ],
+  "workspace_extension_count": 2
 }
