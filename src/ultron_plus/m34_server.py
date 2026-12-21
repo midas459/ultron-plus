@@ -103,15 +103,21 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/approvals":
             return self._json(200, {"approvals": MANAGER.list_approvals("pending")})
         if path == "/api/obsidian/notes":
-            if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
-                return self._json(403, {"error": "Enable the Obsidian plugin first."})
-            return self._json(200, {"notes": OBSIDIAN.list_notes()})
+            try:
+                if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
+                    return self._json(403, {"error": "Enable the Obsidian plugin first."})
+                return self._json(200, {"notes": OBSIDIAN.list_notes()})
+            except (KeyError, ValueError, PermissionError, OSError, RuntimeError) as exc:
+                return self._json(400, {"error": str(exc)})
         if path == "/api/obsidian/note":
-            if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
-                return self._json(403, {"error": "Enable the Obsidian plugin first."})
-            query = parse_qs(urlparse(self.path).query)
-            note_path = query.get("path", [""])[0]
-            return self._json(200, OBSIDIAN.read_note(note_path))
+            try:
+                if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
+                    return self._json(403, {"error": "Enable the Obsidian plugin first."})
+                query = parse_qs(urlparse(self.path).query)
+                note_path = query.get("path", [""])[0]
+                return self._json(200, OBSIDIAN.read_note(note_path))
+            except (KeyError, ValueError, PermissionError, OSError, RuntimeError) as exc:
+                return self._json(400, {"error": str(exc)})
         if path == "/api/status":
             return self._json(200, {"status": "online", "profile": "M34", "storage": "local",
                                     "plugins": len(MANIFESTS), "audit_valid": CORE.verify_audit()})
