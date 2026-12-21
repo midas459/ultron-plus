@@ -28,7 +28,7 @@ install_pkg() {
   fi
 }
 
-for package in git python openssh curl wget nano tmux zsh jq ripgrep fzf zip unzip; do
+for package in git gh python openssh curl wget nano tmux zsh jq ripgrep fzf zip unzip; do
   install_pkg "$package"
 done
 
