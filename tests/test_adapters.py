@@ -10,7 +10,7 @@ class ObsidianAdapterTests(unittest.TestCase):
         self.vault = self.root / "Vault"
         self.vault.mkdir()
         (self.vault / "Project.md").write_text("# ULTRON\nPlugin Lab roadmap", encoding="utf-8")
-        self.adapter = ObsidianVaultAdapter(lambda: {"vault_path": str(self.vault)})
+        self.adapter = ObsidianVaultAdapter(lambda: {"vault_path": str(self.vault)}, allowed_roots=[self.root])
     def tearDown(self):
         self.temp.cleanup()
     def test_health_list_read_and_search(self):
@@ -22,7 +22,7 @@ class ObsidianAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.adapter.read_note("../outside.md")
     def test_rejects_unconfigured_vault(self):
-        adapter = ObsidianVaultAdapter(lambda: {})
+        adapter = ObsidianVaultAdapter(lambda: {}, allowed_roots=[self.root])
         self.assertFalse(adapter.health_check()["ok"])
         with self.assertRaises(RuntimeError):
             adapter.list_notes()
