@@ -79,7 +79,7 @@
       "version": "0.1.0",
       "category": "intelligence-ai",
       "description": "Model Router capability in the ULTRON PLUS ecosystem.",
-      "status": "implemented",
+      "status": "available",
       "implementation_state": "local-qwen-adapter-implemented",
       "deployment_tier": "m34-local-client-compatible",
       "execution_target": "local-core-or-adapter",
