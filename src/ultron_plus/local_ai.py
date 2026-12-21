@@ -34,15 +34,19 @@ class LocalQwenAdapter:
         except (OSError, URLError, HTTPError, ValueError, RuntimeError) as exc:
             return {"ok": False, "runtime": "llama.cpp", "reason": type(exc).__name__}
 
-    def chat(self, message: str, system: str = "You are ULTRON PLUS, a helpful local assistant.") -> dict:
+    def chat(self, message: str, system: str = "You are ULTRON PLUS, a helpful local assistant.", history: list[dict] | None = None) -> dict:
         if not isinstance(message, str) or not message.strip() or len(message) > 8000:
             raise ValueError("Message must contain 1–8000 characters.")
         if not isinstance(system, str) or len(system) > 2000:
             raise ValueError("System instruction is too long.")
+        messages = [{"role": "system", "content": system}]
+        for item in (history or [])[-12:]:
+            if isinstance(item, dict) and item.get("role") in {"user", "assistant"} and isinstance(item.get("content"), str):
+                messages.append({"role": item["role"], "content": item["content"][:4000]})
+        messages.append({"role": "user", "content": message})
         result = self._request("/v1/chat/completions", {
             "model": "qwen-local",
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": message}],
+            "messages": messages,
             "temperature": 0.3,
             "max_tokens": 512,
             "stream": False
