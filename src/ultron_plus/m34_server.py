@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from .core import UltronCore
 from .plugins import PluginCatalog
 from .plugin_manager import PluginManager
-from .adapters import ObsidianVaultAdapter, SQLiteCoreAdapter
+from .adapters import ObsidianVaultAdapter, SQLiteCoreAdapter, LocalQwenAdapter
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = Path(os.environ.get("ULTRON_STATE_DIR", str(Path.home() / ".ultron-plus")))
@@ -20,6 +20,8 @@ MANAGER = PluginManager(STATE, MANIFESTS, audit=CORE._audit)
 OBSIDIAN = ObsidianVaultAdapter(lambda: MANAGER.get_plugin("obsidian")["runtime"]["config"])
 MANAGER.register_adapter("sqlite", SQLiteCoreAdapter(CORE))
 MANAGER.register_adapter("obsidian", OBSIDIAN)
+LOCAL_QWEN = LocalQwenAdapter()
+MANAGER.register_adapter("model-router", LOCAL_QWEN)
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,6 +48,7 @@ input{flex:1;min-width:170px}button{background:#2458a6;border:0;font-weight:650;
 <div class="panel"><small>CORE AUDIT</small><div class="metric" id="audit">CHECKING</div></div>
 </section>
 <section class="panel"><h2>Mission Control</h2><form id="mission" class="row"><input id="goal" maxlength="500" placeholder="Describe a mission..." required><button>Create mission</button></form><p id="message" class="muted"></p></section>
+<section class="panel"><h2>ULTRON Local Intelligence · Qwen</h2><form id="ai-chat" class="row"><input id="ai-message" maxlength="8000" placeholder="Ask your local Qwen model..." required><button>Ask local AI</button></form><pre id="ai-answer" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><p class="muted tiny">Private loopback model server. Start llama.cpp on port 8080, then grant local_read and enable Model Router. No cloud API is used.</p></section>
 <section class="panel"><h2>Obsidian Knowledge Vault</h2><form id="vault-search" class="row"><input id="vault-query" maxlength="160" placeholder="Search your enabled local Markdown vault..."><button>Search vault</button><button type="button" class="secondary" id="vault-list">List notes</button></form><div id="vault-results" class="list"></div><p class="muted tiny">Read-only connector. Configure vault_path, grant local_files, run health check and enable Obsidian in Plugin Manager first.</p></section>
 <section class="columns">
 <div class="panel"><h2>Plugin Manager</h2><div class="row"><input id="filter" placeholder="Search 102 plugins and extensions..."><button class="secondary" id="refresh">Refresh</button></div><p class="muted tiny">Catalog entries are specifications until an adapter is registered and passes its health check.</p><div id="plugin-list" class="list"></div></div>
@@ -62,6 +65,7 @@ async function run(path,body){try{await api(path,'POST',body||{});await refresh(
 async function loadApprovals(){const d=await api('/api/approvals');const root=document.querySelector('#approvals');root.replaceChildren();if(!d.approvals.length){root.textContent='No pending approvals.';return;}d.approvals.forEach(a=>{const e=document.createElement('div');e.className='item';const label=document.createElement('span');label.textContent=a.plugin_id+' · '+a.action+' · '+a.status;e.append(label);if(a.status==='pending'){const actions=document.createElement('div');actions.className='actions';actions.append(button('Approve',()=>run('/api/approvals/'+a.id+'/resolve',{approve:true})),button('Reject',()=>run('/api/approvals/'+a.id+'/resolve',{approve:false})));e.append(actions);}root.append(e);});}
 document.querySelector('#filter').addEventListener('input',render);document.querySelector('#refresh').addEventListener('click',()=>refresh().catch(e=>document.querySelector('#message').textContent=e.message));
 document.querySelector('#mission').addEventListener('submit',async e=>{e.preventDefault();const goal=document.querySelector('#goal').value.trim();try{const d=await api('/api/missions','POST',{goal});document.querySelector('#message').textContent='Mission created: '+d.id;document.querySelector('#goal').value='';}catch(err){document.querySelector('#message').textContent=err.message;}});
+document.querySelector('#ai-chat').addEventListener('submit',async e=>{e.preventDefault();const box=document.querySelector('#ai-answer');box.textContent='Thinking locally…';try{const d=await api('/api/ai/chat','POST',{message:document.querySelector('#ai-message').value});box.textContent=d.answer;}catch(err){box.textContent='Local AI unavailable: '+err.message;}});
 async function vaultList(){const d=await api('/api/obsidian/notes');const root=document.querySelector('#vault-results');root.replaceChildren();d.notes.forEach(n=>{const e=document.createElement('div');e.className='item';e.textContent=n.path+' · '+n.size+' bytes';root.append(e);});}
 document.querySelector('#vault-list').addEventListener('click',()=>vaultList().catch(e=>document.querySelector('#message').textContent=e.message));
 document.querySelector('#vault-search').addEventListener('submit',async e=>{e.preventDefault();try{const d=await api('/api/obsidian/search','POST',{query:document.querySelector('#vault-query').value});const root=document.querySelector('#vault-results');root.replaceChildren();d.results.forEach(n=>{const item=document.createElement('div');item.className='item';const path=document.createElement('strong');path.textContent=n.path;const snippet=document.createElement('small');snippet.textContent=n.snippet;item.append(path,snippet);root.append(item);});}catch(err){document.querySelector('#message').textContent=err.message;}});
