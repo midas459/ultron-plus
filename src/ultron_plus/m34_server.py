@@ -131,9 +131,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, MANAGER.configure(plugin_id, data.get("config", {})))
             if len(parts) == 5 and parts[:2] == ["api", "plugins"] and parts[3] == "permissions":
                 data = self._body()
-                if parts[5] == "grant":
+                if parts[4] == "grant":
                     return self._json(200, MANAGER.grant_permission(parts[2], data.get("permission", "")))
-                if parts[5] == "revoke":
+                if parts[4] == "revoke":
                     return self._json(200, MANAGER.revoke_permission(parts[2], data.get("permission", "")))
             if len(parts) == 4 and parts[:2] == ["api", "approvals"] and parts[3] == "resolve":
                 data = self._body()
