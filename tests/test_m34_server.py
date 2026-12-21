@@ -49,6 +49,16 @@ class M34ServerTests(unittest.TestCase):
         self.assertEqual(status, 409)
         self.assertIn("health check", data["error"])
 
+    def test_local_sqlite_plugin_can_be_health_checked_and_enabled(self):
+        status, data = self.request("/api/plugins/sqlite/health", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(data["status"], "healthy")
+        status, data = self.request("/api/plugins/sqlite/permissions/grant", {"permission":"local_read"})
+        self.assertEqual(status, 200)
+        status, data = self.request("/api/plugins/sqlite/enable", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(data["status"], "enabled")
+
     def test_mission_endpoint_persists_mission(self):
         status, data = self.request("/api/missions", {"goal":"Check M34 plugin manager"})
         self.assertEqual(status, 201)
