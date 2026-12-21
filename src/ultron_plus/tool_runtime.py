@@ -1,6 +1,7 @@
 """Allow-listed local tool runtime with exact-action approval for writes."""
 from __future__ import annotations
 import hashlib, json, sqlite3, time, uuid
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 
@@ -29,10 +30,18 @@ class ToolRuntime:
                 resolved REAL, result TEXT
             )""")
 
+    @contextmanager
     def _db(self):
         db = sqlite3.connect(self.db_path, timeout=10)
         db.row_factory = sqlite3.Row
-        return db
+        try:
+            yield db
+            db.commit()
+        except BaseException:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def list_tools(self) -> list[dict[str, Any]]:
         return [{"id": key, **value} for key, value in self.descriptions.items()]
@@ -46,6 +55,8 @@ class ToolRuntime:
         return {"missions": [dict(row) for row in rows]}
 
     def _missions_create(self, args: dict[str, Any]) -> dict[str, Any]:
+        if set(args) != {"goal"}:
+            raise ValueError("missions.create accepts only the goal argument.")
         goal = args.get("goal")
         if not isinstance(goal, str) or not goal.strip() or len(goal) > 500:
             raise ValueError("goal must contain 1–500 characters.")
@@ -95,11 +106,23 @@ class ToolRuntime:
             digest = hashlib.sha256(_json(action).encode()).hexdigest()
             if digest != row["action_hash"]:
                 raise PermissionError("Approval action integrity check failed.")
-            result = self.handlers[row["tool_id"]](arguments)
-            status = "approved"
+            with self._db() as db:
+                changed = db.execute("UPDATE tool_approvals SET status='executing' WHERE id=? AND status='pending'",
+                                     (approval_id,)).rowcount
+            if changed != 1:
+                raise ValueError("Tool approval has already been resolved.")
+            try:
+                result = self.handlers[row["tool_id"]](arguments)
+                status = "approved"
+            except Exception:
+                with self._db() as db:
+                    db.execute("UPDATE tool_approvals SET status='failed',resolved=? WHERE id=? AND status='executing'",
+                               (time.time(), approval_id))
+                raise
         with self._db() as db:
-            changed = db.execute("UPDATE tool_approvals SET status=?,resolved=?,result=? WHERE id=? AND status='pending'",
-                                 (status, time.time(), _json(result) if result is not None else None, approval_id)).rowcount
+            changed = db.execute("UPDATE tool_approvals SET status=?,resolved=?,result=? WHERE id=? AND status=?",
+                                 (status, time.time(), _json(result) if result is not None else None,
+                                  approval_id, "executing" if approve else "pending")).rowcount
             if changed != 1:
                 raise ValueError("Tool approval has already been resolved.")
         self.core._audit("tool.approval_" + status, None, {"approval_id": approval_id, "tool_id": row["tool_id"]})
