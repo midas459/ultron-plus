@@ -9,6 +9,7 @@ from .plugins import PluginCatalog
 from .plugin_manager import PluginManager
 from .adapters import ObsidianVaultAdapter, SQLiteCoreAdapter, LocalQwenAdapter
 from .assistant import UltronAssistant
+from .tool_runtime import ToolRuntime
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = Path(os.environ.get("ULTRON_STATE_DIR", str(Path.home() / ".ultron-plus")))
@@ -24,6 +25,7 @@ MANAGER.register_adapter("obsidian", OBSIDIAN)
 LOCAL_QWEN = LocalQwenAdapter()
 MANAGER.register_adapter("model-router", LOCAL_QWEN)
 ULTRON_AI = UltronAssistant(STATE, LOCAL_QWEN)
+TOOLS = ToolRuntime(STATE, CORE)
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -111,6 +113,10 @@ class Handler(BaseHTTPRequestHandler):
                                     "plugins": plugins})
         if path == "/api/approvals":
             return self._json(200, {"approvals": MANAGER.list_approvals("pending")})
+        if path == "/api/tools":
+            return self._json(200, {"tools": TOOLS.list_tools()})
+        if path == "/api/tool-approvals":
+            return self._json(200, {"approvals": TOOLS.list_approvals()})
         if path == "/api/obsidian/notes":
             try:
                 if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
@@ -155,6 +161,14 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/ai/clear":
                 ULTRON_AI.clear()
                 return self._json(200, {"cleared": True})
+            if path.startswith("/api/tools/") and path.endswith("/invoke"):
+                tool_id = unquote(path[len("/api/tools/"):-len("/invoke")].strip("/"))
+                data = self._body()
+                return self._json(200, TOOLS.invoke(tool_id, data.get("arguments", {})))
+            if path.startswith("/api/tool-approvals/") and path.endswith("/resolve"):
+                approval_id = unquote(path[len("/api/tool-approvals/"):-len("/resolve")].strip("/"))
+                data = self._body()
+                return self._json(200, TOOLS.resolve(approval_id, data.get("approve")))
             if path == "/api/obsidian/search":
                 if not MANAGER.get_plugin("obsidian")["runtime"]["enabled"]:
                     return self._json(403, {"error": "Enable the Obsidian plugin first."})
