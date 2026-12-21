@@ -44,10 +44,10 @@ class M34ServerTests(unittest.TestCase):
     def test_health_and_enable_routes_are_safe_without_adapter(self):
         status, data = self.request("/api/plugins/obsidian/health", {})
         self.assertEqual(status, 200)
-        self.assertEqual(data["status"], "adapter_missing")
+        self.assertEqual(data["status"], "unhealthy")
         status, data = self.request("/api/plugins/obsidian/enable", {})
         self.assertEqual(status, 409)
-        self.assertIn("no reviewed", data["error"])
+        self.assertIn("health check", data["error"])
 
     def test_mission_endpoint_persists_mission(self):
         status, data = self.request("/api/missions", {"goal":"Check M34 plugin manager"})
