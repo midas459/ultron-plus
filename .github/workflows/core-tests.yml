@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Compile application modules
+        env:
+          PYTHONPATH: src
+        run: python -m compileall -q src tests
       - name: Run standard-library test suite
         env:
           PYTHONPATH: src
