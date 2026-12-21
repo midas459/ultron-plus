@@ -1,0 +1,3228 @@
+{
+  "schema_version": "1.0",
+  "project": "ULTRON PLUS",
+  "device_profile": {
+    "name": "M34",
+    "ram_gb": 4,
+    "storage": "internal",
+    "policy": "free-first"
+  },
+  "plugin_count": 100,
+  "plugins": [
+    {
+      "id": "gods-eye",
+      "name": "God's Eye",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "God's Eye capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "gods_eye"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "ai-brain",
+      "name": "AI Brain",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "AI Brain capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "ai_brain"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "model-router",
+      "name": "Model Router",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Model Router capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "model_router"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "openai-connector",
+      "name": "OpenAI Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "OpenAI Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "openai_connector"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "gemini-connector",
+      "name": "Gemini Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Gemini Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "gemini_connector"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "claude-connector",
+      "name": "Claude Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Claude Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "claude_connector"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "ollama-connector",
+      "name": "Ollama Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Ollama Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "ollama_connector"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "huggingface-connector",
+      "name": "Hugging Face Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Hugging Face Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "huggingface_connector"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "deepseek-connector",
+      "name": "DeepSeek Connector",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "DeepSeek Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "deepseek_connector"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "research-agent",
+      "name": "Research Agent",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Research Agent capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "research_agent"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "knowledge-graph",
+      "name": "Knowledge Graph",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Knowledge Graph capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "knowledge_graph"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "memory-engine",
+      "name": "Memory Engine",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Memory Engine capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "memory_engine"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "document-intelligence",
+      "name": "Document Intelligence",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Document Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "document_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "translation-engine",
+      "name": "Translation Engine",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Translation Engine capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "translation_engine"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "fact-verification",
+      "name": "Fact Verification",
+      "version": "0.1.0",
+      "category": "intelligence-ai",
+      "description": "Fact Verification capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "fact_verification"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "deal-hunter",
+      "name": "Deal Hunter",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Deal Hunter capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "deal_hunter"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "global-sourcing",
+      "name": "Global Sourcing",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Global Sourcing capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "global_sourcing"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "supplier-intelligence",
+      "name": "Supplier Intelligence",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Supplier Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "supplier_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "price-tracker",
+      "name": "Price Tracker",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Price Tracker capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "price_tracker"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "market-intelligence",
+      "name": "Market Intelligence",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Market Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "market_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "competitor-intelligence",
+      "name": "Competitor Intelligence",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Competitor Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "competitor_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "business-automation",
+      "name": "Business Automation",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Business Automation capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "business_automation"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "proposal-generator",
+      "name": "Proposal Generator",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Proposal Generator capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "proposal_generator"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "invoice-manager",
+      "name": "Invoice Manager",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Invoice Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "invoice_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "rfq-generator",
+      "name": "RFQ Generator",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "RFQ Generator capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "rfq_generator"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "procurement-assistant",
+      "name": "Procurement Assistant",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Procurement Assistant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "procurement_assistant"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "cost-governor",
+      "name": "Cost Governor",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Cost Governor capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "cost_governor"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "opportunity-scanner",
+      "name": "Opportunity Scanner",
+      "version": "0.1.0",
+      "category": "business-financial",
+      "description": "Opportunity Scanner capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "opportunity_scanner"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "ultron-lab",
+      "name": "ULTRON Lab",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "ULTRON Lab capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "ultron_lab"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "sculpta",
+      "name": "Sculpta",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Sculpta capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "sculpta"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "cad-studio",
+      "name": "CAD Studio",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "CAD Studio capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "cad_studio"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "robot-builder",
+      "name": "Robot Builder",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Robot Builder capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "robot_builder"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "digital-twin",
+      "name": "Digital Twin",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Digital Twin capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "digital_twin"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "simulation-lab",
+      "name": "Simulation Lab",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Simulation Lab capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "simulation_lab"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "physics-engine",
+      "name": "Physics Engine",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Physics Engine capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "physics_engine"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "electronics-lab",
+      "name": "Electronics Lab",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Electronics Lab capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "electronics_lab"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "code-factory",
+      "name": "Code Factory",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Code Factory capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "code_factory"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "game-studio",
+      "name": "Game Studio",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Game Studio capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "game_studio"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "ui-designer",
+      "name": "UI Designer",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "UI Designer capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "ui_designer"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "prototype-generator",
+      "name": "Prototype Generator",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Prototype Generator capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "prototype_generator"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "3d-asset-generator",
+      "name": "3D Asset Generator",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "3D Asset Generator capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "3d_asset_generator"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "hardware-intelligence",
+      "name": "Hardware Intelligence",
+      "version": "0.1.0",
+      "category": "engineering-creation",
+      "description": "Hardware Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "hardware_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "academy",
+      "name": "ULTRON Academy",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "ULTRON Academy capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "academy"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "personal-tutor",
+      "name": "Personal Tutor",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Personal Tutor capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "personal_tutor"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "research-library",
+      "name": "Research Library",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Research Library capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "research_library"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "study-planner",
+      "name": "Study Planner",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Study Planner capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "study_planner"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "exam-assistant",
+      "name": "Exam Assistant",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Exam Assistant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "exam_assistant"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "course-creator",
+      "name": "Course Creator",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Course Creator capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "course_creator"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "knowledge-vault",
+      "name": "Knowledge Vault",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Knowledge Vault capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "knowledge_vault"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "scientific-researcher",
+      "name": "Scientific Researcher",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Scientific Researcher capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "scientific_researcher"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "technical-documentation",
+      "name": "Technical Documentation",
+      "version": "0.1.0",
+      "category": "education-knowledge",
+      "description": "Technical Documentation capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "technical_documentation"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "browser-agent",
+      "name": "Browser Agent",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Browser Agent capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "browser_agent"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "web-search",
+      "name": "Web Search",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Web Search capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "web_search"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "web-monitor",
+      "name": "Web Monitor",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Web Monitor capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "web_monitor"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "web-scraper",
+      "name": "Web Scraper",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Web Scraper capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "web_scraper"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "website-builder",
+      "name": "Website Builder",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Website Builder capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "website_builder"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "api-connector",
+      "name": "API Connector",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "API Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "api_connector"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "repository-watchtower",
+      "name": "Repository Watchtower",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Repository Watchtower capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "repository_watchtower"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "download-manager",
+      "name": "Download Manager",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Download Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "download_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "news-intelligence",
+      "name": "News Intelligence",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "News Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "news_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "social-intelligence",
+      "name": "Social Intelligence",
+      "version": "0.1.0",
+      "category": "internet-browser",
+      "description": "Social Intelligence capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "social_intelligence"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "telegram-bot",
+      "name": "Telegram Bot",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Telegram Bot capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "telegram_bot"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "email-assistant",
+      "name": "Email Assistant",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Email Assistant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "email_assistant"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "whatsapp-connector",
+      "name": "WhatsApp Connector",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "WhatsApp Connector capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "whatsapp_connector"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "voice-assistant",
+      "name": "Voice Assistant",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Voice Assistant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "voice_assistant"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "speech-to-text",
+      "name": "Speech-to-Text",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Speech-to-Text capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "speech_to_text"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "text-to-speech",
+      "name": "Text-to-Speech",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Text-to-Speech capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "text_to_speech"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "telephone-agent",
+      "name": "Telephone Agent",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Telephone Agent capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "telephone_agent"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "notification-manager",
+      "name": "Notification Manager",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Notification Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "notification_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "meeting-assistant",
+      "name": "Meeting Assistant",
+      "version": "0.1.0",
+      "category": "communication",
+      "description": "Meeting Assistant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "meeting_assistant"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "mission-control",
+      "name": "Mission Control",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Mission Control capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "mission_control"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "agent-manager",
+      "name": "Agent Manager",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Agent Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "agent_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "workflow-engine",
+      "name": "Workflow Engine",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Workflow Engine capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "workflow_engine"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "scheduler",
+      "name": "Scheduler",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Scheduler capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "scheduler"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "approval-inbox",
+      "name": "Approval Inbox",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Approval Inbox capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "approval_inbox"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "security-guardian",
+      "name": "Security Guardian",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Security Guardian capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "security_guardian"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "audit-ledger",
+      "name": "Audit Ledger",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Audit Ledger capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "audit_ledger"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "provenance-tracker",
+      "name": "Provenance Tracker",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Provenance Tracker capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "provenance_tracker"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "artifact-factory",
+      "name": "Artifact Factory",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Artifact Factory capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "artifact_factory"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "offline-queue",
+      "name": "Offline Queue",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Offline Queue capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "offline_queue"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "self-diagnostics",
+      "name": "Self-Diagnostics",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Self-Diagnostics capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "self_diagnostics"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "backup-manager",
+      "name": "Backup Manager",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Backup Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "backup_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "update-manager",
+      "name": "Update Manager",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Update Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "update_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "plugin-manager",
+      "name": "Plugin Manager",
+      "version": "0.1.0",
+      "category": "system-automation",
+      "description": "Plugin Manager capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "plugin_manager"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "GitHub capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "github"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Google Drive capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "google_drive"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Google Calendar capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "google_calendar"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "google-workspace",
+      "name": "Google Workspace",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Google Workspace capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "google_workspace"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Cloudflare capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "cloudflare"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "oracle-cloud",
+      "name": "Oracle Cloud",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Oracle Cloud capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "oracle_cloud"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Supabase capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "supabase"
+      ],
+      "permissions": [
+        "network",
+        "external_account"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "free_or_paid_provider_dependent",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "SQLite capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "core-foundation-existing-or-planned-verification-required",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "sqlite"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Qdrant capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "qdrant"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "LlamaIndex capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "llamaindex"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "browser-use",
+      "name": "Browser Use",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Browser Use capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "browser_use"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Crawl4AI capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "crawl4ai"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "wasmtime",
+      "name": "Wasmtime",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "Wasmtime capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "m34-local-client-compatible",
+      "execution_target": "local-core-or-adapter",
+      "capabilities": [
+        "wasmtime"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "MuJoCo capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "mujoco"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "FreeCAD capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "freecad"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    },
+    {
+      "id": "ros2",
+      "name": "ROS 2",
+      "version": "0.1.0",
+      "category": "infrastructure-integrations",
+      "description": "ROS 2 capability in the ULTRON PLUS ecosystem.",
+      "status": "specified",
+      "implementation_state": "not-implemented",
+      "deployment_tier": "remote-or-desktop-worker",
+      "execution_target": "optional-approved-worker",
+      "capabilities": [
+        "ros2"
+      ],
+      "permissions": [
+        "local_read"
+      ],
+      "dependencies": [
+        "creator_identity",
+        "mission_system",
+        "policy_engine",
+        "cost_governor",
+        "audit_ledger"
+      ],
+      "configuration_schema": {},
+      "health_check": {
+        "type": "adapter_defined",
+        "required_before_enable": true
+      },
+      "cost_class": "local_no_provider_cost",
+      "auto_enable": false,
+      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+    }
+  ]
+}
