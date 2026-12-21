@@ -125,8 +125,11 @@ class PluginManager:
         with self._db() as db:
             db.execute("DELETE FROM permission_grants WHERE plugin_id=? AND permission=?",
                        (plugin_id, permission))
-            if db.execute("SELECT 1 FROM permission_grants WHERE plugin_id=? LIMIT 1",
-                          (plugin_id,)).fetchone() is None:
+            rows = db.execute("SELECT permission FROM permission_grants WHERE plugin_id=?",
+                              (plugin_id,)).fetchall()
+            remaining = {row["permission"] for row in rows}
+            required = set(self.manifests[plugin_id].get("permissions", []))
+            if not required.issubset(remaining):
                 db.execute("UPDATE plugin_state SET enabled=0,updated=? WHERE plugin_id=?",
                            (time.time(), plugin_id))
         self.audit("plugin.permission_revoked", plugin_id, {"permission": permission})
@@ -191,6 +194,13 @@ class PluginManager:
             db.execute("UPDATE plugin_approvals SET status=?,resolved=? WHERE id=?",
                        (status, time.time(), approval_id))
             if approve:
+                manifest = self.manifests[row["plugin_id"]]
+                grants = db.execute("SELECT permission FROM permission_grants WHERE plugin_id=?",
+                                    (row["plugin_id"],)).fetchall()
+                granted = {item["permission"] for item in grants}
+                required = set(manifest.get("permissions", []))
+                if row["plugin_id"] not in self.adapters or not required.issubset(granted):
+                    raise PermissionError("Approval cannot activate a plugin whose adapter or required permissions are no longer available.")
                 db.execute("UPDATE plugin_state SET enabled=1,updated=? WHERE plugin_id=?",
                            (time.time(), row["plugin_id"]))
         self.audit("plugin.enable_approval_" + status, row["plugin_id"],
