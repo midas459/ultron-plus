@@ -1,6 +1,7 @@
 """Persistent, default-deny plugin lifecycle manager for the M34 build."""
 from __future__ import annotations
 import hashlib, json, sqlite3, time, uuid
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 
@@ -21,10 +22,18 @@ class PluginManager:
         self.audit = audit or (lambda kind, plugin_id, payload: None)
         self._init_db()
 
+    @contextmanager
     def _db(self):
-        db = sqlite3.connect(self.db_path)
+        db = sqlite3.connect(self.db_path, timeout=10)
         db.row_factory = sqlite3.Row
-        return db
+        try:
+            yield db
+            db.commit()
+        except BaseException:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def _init_db(self):
         with self._db() as db:
