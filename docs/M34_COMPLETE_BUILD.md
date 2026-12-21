@@ -45,7 +45,7 @@ python -m ultron_plus.m34_server
 
 ## Current implementation boundary
 
-The existing SQLite mission Core remains the foundation. The M34 build includes a validated 100-entry master plugin catalogue, two workspace extensions, a persistent plugin lifecycle manager, a local Creator dashboard, a SQLite health adapter and a read-only Obsidian Markdown vault adapter. Notion, Supabase, model providers, browser automation, CAD, simulation and robotics remain specifications until their adapters, credentials or host software, compatibility checks and tests are delivered.
+The existing SQLite mission Core remains the foundation. The M34 build includes a validated 100-entry master plugin catalogue, two workspace extensions, a persistent plugin lifecycle manager, a local Creator dashboard, a SQLite health adapter, a read-only Obsidian Markdown vault adapter and a local Qwen-compatible Model Router adapter. Notion, Supabase, hosted model providers, browser automation, CAD, simulation and robotics remain specifications until their adapters, credentials or host software, compatibility checks and tests are delivered.
 
 ## Workspace extensions
 
@@ -65,7 +65,7 @@ The lifecycle is default-deny:
 - Revoking a required permission disables the plugin.
 - Approval resolution rechecks adapter availability and permissions.
 
-Current M34 registers two local adapters: SQLite and read-only Obsidian. The remaining catalogue entries are inactive specifications until their real adapters are implemented and tested.
+Current M34 registers three adapters: SQLite, read-only Obsidian and the loopback-only local Qwen Model Router. The remaining catalogue entries are inactive specifications until their real adapters are implemented and tested.
 
 ## Local API
 
@@ -85,10 +85,11 @@ Current M34 registers two local adapters: SQLite and read-only Obsidian. The rem
 
 ## First local adapters
 
-Two reviewed local adapters are registered by the M34 server:
+Three reviewed adapters are registered by the M34 server:
 
 - SQLite: checks the existing Core database using SQLite quick_check. It can be health-checked and enabled after granting its declared local_read permission.
 - Obsidian: read-only Markdown vault adapter. Configure the vault path in Plugin Manager, grant local_files, run health check, then enable. The path must be inside Termux home or Termux shared storage. The connector supports listing notes, reading an individual Markdown note and searching note text. It does not create or modify notes.
+- Model Router: local Qwen text chat through a loopback-only llama.cpp server. Install and start the local model using the Local AI instructions below, grant local_read, run health check, then enable. It has no cloud fallback.
 
 The Obsidian connector is local-only and performs no network requests. No Notion, Supabase, AI-provider, browser automation, CAD, physics or robotics adapters are registered in this M34 release.
 
