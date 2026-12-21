@@ -79,8 +79,8 @@
       "version": "0.1.0",
       "category": "intelligence-ai",
       "description": "Model Router capability in the ULTRON PLUS ecosystem.",
-      "status": "specified",
-      "implementation_state": "not-implemented",
+      "status": "implemented",
+      "implementation_state": "local-qwen-adapter-implemented",
       "deployment_tier": "m34-local-client-compatible",
       "execution_target": "local-core-or-adapter",
       "capabilities": [
@@ -103,7 +103,7 @@
       },
       "cost_class": "local_no_provider_cost",
       "auto_enable": false,
-      "notes": "Catalog specification only. Enablement requires a real adapter, credentials where applicable, health checks and tests."
+      "notes": "Local Qwen 2.5 text inference is available through the reviewed loopback-only llama.cpp adapter. Requires a locally installed model runtime, a passing health check and the manifest-declared local_read permission. Hosted model routing remains unimplemented."
     },
     {
       "id": "openai-connector",
