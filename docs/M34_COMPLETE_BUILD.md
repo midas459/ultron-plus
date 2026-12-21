@@ -138,3 +138,10 @@ python -m ultron_plus.m34_server
 Open `http://127.0.0.1:8765`, find **Model Router** in Plugin Manager, grant its declared `local_read` permission, run Health check, then Enable. The Qwen chat panel will then use the local model. If the health check fails, verify that the llama.cpp session is running on port 8080.
 
 The local AI adapter refuses non-loopback endpoints, bounds prompts and generation, and has no cloud fallback. The initial integration is text chat only; tool execution, autonomous agents, voice, vision and retrieval-augmented generation are not yet connected to Qwen. Keep the tablet ventilated and stop the model if Android reports low memory.
+
+
+## ULTRON AI — central assistant layer
+
+The dashboard's Qwen panel is now presented as **ULTRON AI**, the system's central conversational interface. It uses an original, calm and strategic assistant persona, a local SQLite conversation history, and a bounded recent-turn context window sent to the local Qwen model. Conversation history survives dashboard restarts and can be cleared from the interface.
+
+This is not unrestricted autonomous control. ULTRON AI can reason, explain and prepare plans; real tool execution, account access, external communication, purchases, destructive actions and device control remain gated by connected capabilities, permissions and Creator approval. The current implementation is text chat and persistent conversation memory. Voice input/output, live sensors, visual perception, broad tool orchestration and autonomous mission execution are future integrations, not current features.
