@@ -44,3 +44,7 @@ python -m ultron_plus.plugins show supabase
 ## Current implementation boundary
 
 The existing SQLite mission Core remains the foundation. This change adds a validated 100-entry plugin specification catalog and a read-only catalog CLI. It does not claim all 100 plugins, Obsidian/Notion connectors, browser agents, CAD, simulation or robotics are already implemented. Those require adapters, credentials or host software, compatibility checks and tests.
+
+## Workspace extensions
+
+Obsidian and Notion are tracked as two additional workspace extensions alongside the 100 numbered master-directory plugins. Obsidian is intended for local-first knowledge-vault access; Notion is an optional network connector. Both remain specified, not implemented, and require permission/health checks before activation.
