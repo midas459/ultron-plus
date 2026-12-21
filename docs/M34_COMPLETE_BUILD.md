@@ -30,6 +30,8 @@ Run:
 python -m ultron_plus.plugins list
 python -m ultron_plus.plugins list --category infrastructure-integrations
 python -m ultron_plus.plugins show supabase
+python -m ultron_plus.m34_server
+# Open http://127.0.0.1:8765 in the tablet browser
 ```
 
 ## Security and cost
